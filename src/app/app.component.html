@@ -1,0 +1,125 @@
+
+
+<main class="page">
+<div class="stage">
+  <div class="wrap">
+    <header class="top">
+      <div class="brand" role="img" aria-label="رعد للتوصيل">
+        <span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 2L7 27h14l-6 19 26-28H26z"/></svg></span>
+        <span class="name"><b>RAAD رعد </b><small>للتوصيل</small></span>
+      </div>
+      <div class="ico">
+        <button type="button" aria-label="معلومات: الأسعار والمناطق وأوقات العمل" (click)="openInfo()">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>
+        </button>
+        @if (links['app']) {
+          <a [href]="links['app']" target="_blank" rel="noopener" aria-label="التطبيق"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></a>
+        }
+        @if (links['instagram']) {
+          <a [href]="links['instagram']" target="_blank" rel="noopener" aria-label="انستغرام"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        }
+        @if (links['facebook']) {
+          <a [href]="links['facebook']" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M15 3h-1.5A3.5 3.5 0 0 0 10 6.5V21M7 12h8"/></svg></a>
+        }
+        @if (links['tiktok']) {
+          <a [href]="links['tiktok']" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M13 3v12.5a4 4 0 1 1-4-4M13 3c.5 3 2.5 5 6 5"/></svg></a>
+        }
+      </div>
+    </header>
+
+    <div class="intro-hero">
+      <div>
+        <p class="open"><i></i>متوفرين <span class="num">24/7</span></p>
+        <h1><span class="hl" style="--n:0"><span> مع رعد اتهنى <br>  معادش تستنى</span></span></h1>
+        <p class="how">لي عندو رعد .. ما كيفو حد</p>
+      </div>
+      <button class="stk pic" type="button" aria-label="بدّل الصورة" (click)="flip(true)">
+        <div class="fl" [class.b]="flipped()">
+          <img class="fa" src="img/fa.webp" alt="رعد بالخوذة"><img class="fb" src="img/fb.webp" alt="صاحب رعد للتوصيل">
+        </div>
+        <!-- <span class="who">{{ flipped() ? 'بوجهي الحقيقي' : 'بالخوذة' }}</span> -->
+      </button>
+    </div>
+  </div>
+</div>
+
+  <section class="board" aria-labelledby="bt">
+    <div class="board-in">
+      <h2 class="bt" id="bt">شنوة تحب نجيبلك؟</h2>
+      <ul class="rows">
+        @for (s of services; track s.name) {
+          <li>
+            @if (s.fast) {
+              <button type="button" class="row" (click)="openPick($any($event.currentTarget))">
+                <img class="ri" [src]="s.img" alt="" width="88" height="88">
+                <span class="rt"><b>{{ s.name }}</b><small>{{ s.desc }}</small></span>
+
+                <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+              </button>
+            } @else {
+              <a class="row" [href]="waLink(s.name)" target="_blank" rel="noopener">
+                <img class="ri" [src]="s.img" alt="" width="88" height="88" loading="lazy">
+                <span class="rt"><b>{{ s.name }}</b><small>{{ s.desc }}</small></span>
+                <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+              </a>
+            }
+          </li>
+        }
+      </ul>
+      <div class="dock-in">
+        <a class="btn wa" target="_blank" rel="noopener" [href]="waDock">
+          <svg viewBox="0 0 24 24" fill="#15120b"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-3.5-.9-2.9-1.2-4.7-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>اطلب على واتساب
+        </a>
+        <a class="btn call" href="tel:+21628232912">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffc914" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <span>اتصل<small class="num">28 232 912</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+@if (infoOpen()) {
+  <div id="info" (click)="$event.target === $event.currentTarget && closeInfo()">
+    <div class="ibox" role="dialog" aria-modal="true" aria-labelledby="ititle">
+      <div class="itop"><b id="ititle">معلومات الخدمة</b><button type="button" #iclose id="iclose" aria-label="إغلاق" (click)="closeInfo()">✕</button></div>
+      @for (r of info; track r[0]) {
+        <div class="ir"><small>{{ r[0] }}</small><span>{{ r[1] }}</span></div>
+      }
+      @if (canInstall()) {
+        <button type="button" class="btn" style="background:var(--volt)" (click)="install()">ثبّت رعد على هاتفك</button>
+      }
+      @if (iosHint()) {
+        <p class="ihint">في آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية» لتثبيت رعد كتطبيق.</p>
+      }
+      <a class="btn wa" target="_blank" rel="noopener" [href]="waInfo">اسأل على واتساب</a>
+    </div>
+  </div>
+}
+
+@if (pickOpen()) {
+  <div id="pick" (click)="$event.target === $event.currentTarget && closePick()">
+    <div class="ibox" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+      <div class="itop"><b id="ptitle">فاست فود، كيفاش تحب تطلب؟</b><button type="button" #pclose id="pclose" aria-label="إغلاق" (click)="closePick()">✕</button></div>
+      <a class="btn wa" target="_blank" rel="noopener" [href]="waFast">
+        <svg viewBox="0 0 24 24" fill="#15120b"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-3.5-.9-2.9-1.2-4.7-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>اطلب مباشرة على واتساب
+      </a>
+      <a class="opt30" target="_blank" rel="noopener" href="https://30min.tn/d/CFDXVF"><img src="img/30min.webp" alt="30min — RAAD Delivery"><span>اطلب من تطبيق 30min</span></a>
+      <p class="ihint" dir="ltr" lang="fr" style="text-align:center">Commandez avec RAAD Delivery sur 30min</p>
+      <div class="cd"><span>كود 30min: <b class="num">{{ code30 }}</b></span><button type="button" id="pcopy" (click)="copyCode()">{{ copied() ? 'تم النسخ ✓' : 'نسخ الكود' }}</button></div>
+    </div>
+  </div>
+}
+
+@if (introVisible()) {
+  <div id="intro" #intro aria-hidden="true">
+    <svg id="route"><path class="bg" #pbg/><path class="fg" #pfg/></svg>
+    <div id="chip">{{ chip() }}</div>
+    @for (p of pins(); track $index) {
+      <div class="pin" [class.on]="$index < shown()" [style.left.px]="p.x" [style.top.px]="p.y">@if (p.img) {<img [src]="p.img" alt="" width="60" height="60">}<b>{{ p.label }}</b><i></i></div>
+    }
+    <div id="rider" #rider><svg viewBox="0 0 48 48"><path d="M29 2L7 27h14l-6 19 26-28H26z" fill="#ffc914" stroke="#15120b" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div id="stamp" #stamp> رعد ما كيفو حد⚡</div>
+    <span id="skip">المس باش تتعدى</span>
+  </div>
+}

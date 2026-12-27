@@ -1,0 +1,17 @@
+{
+  "name": "RAAD Delivery | رعد للتوصيل",
+  "short_name": "RAAD",
+  "description": "توصيل في القيروان: فاست فود، طرود، قضية لدار، فواتير، أدوية — 24/7",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc914",
+  "theme_color": "#ffc914",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
