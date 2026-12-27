@@ -1,4 +1,12 @@
 
+<section class="sr">
+  <h2>خدمات رعد للتوصيل في القيروان</h2>
+  <ul>
+    <li>توصيل فاست فود من أي مطعم</li><li>نقل الطرود</li><li>قضية لدار: مشتريات من السوق</li>
+    <li>خلاص الفواتير: ماء، كهرباء، أنترنت</li><li>توصيل الأدوية لباب الدار</li>
+  </ul>
+  <p>متوفرين 24/7 — للطلب: واتساب 28 232 912</p>
+</section>
 
 <main class="page">
 <div class="stage">
@@ -31,7 +39,7 @@
       <div>
         <p class="open"><i></i>متوفرين <span class="num">24/7</span></p>
         <h1><span class="hl" style="--n:0"><span> مع رعد اتهنى <br>  معادش تستنى</span></span></h1>
-        <p class="how">لي عندو رعد .. ما كيفو حد</p>
+        <p class="open">لي عندو رعد .. ما كيفو حد</p>
       </div>
       <button class="stk pic" type="button" aria-label="بدّل الصورة" (click)="flip(true)">
         <div class="fl" [class.b]="flipped()">
@@ -40,12 +48,20 @@
         <!-- <span class="who">{{ flipped() ? 'بوجهي الحقيقي' : 'بالخوذة' }}</span> -->
       </button>
     </div>
+
   </div>
+    <div class="say" aria-hidden="true">
+        <div class="tk">
+          @for (t of tickerLoop; track $index) {
+            <span><svg viewBox="0 0 48 48"><path d="M29 2L7 27h14l-6 19 26-28H26z"/></svg>{{ t }}</span>
+          }
+        </div>
+      </div>
 </div>
 
   <section class="board" aria-labelledby="bt">
     <div class="board-in">
-      <h2 class="bt" id="bt">شنوة تحب نجيبلك؟</h2>
+      <h2 class="bt " id="bt">شنوة تحب نجيبلك؟</h2>
       <ul class="rows">
         @for (s of services; track s.name) {
           <li>
